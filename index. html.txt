@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SSA - Digital Safety Assistant</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f7fafc;
+    color: #2d3748;
+}
+
+/* HEADER */
+header {
+    background: #1A365D;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+/* MAIN CONTAINER */
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* CARD */
+.card {
+    background: white;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* BUTTON */
+button {
+    padding: 12px;
+    width: 100%;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+    background: #3182CE;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* RESULT */
+#result {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* WARNING */
+.warning {
+    color: #E53E3E;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>SSA - Search & Safety Assistant</h1>
+<p>Digital Safety Awareness Tool (Educational Only)</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>🔍 Check Suspicious Link</h2>
+
+<input id="input" type="text" placeholder="Enter link or keyword" style="width:100%; padding:10px;">
+
+<button onclick="check()">Analyze</button>
+
+<div id="result"></div>
+
+<p class="warning">
+⚠️ This tool is for education only. It does NOT perform real virus scanning.
+</p>
+</div>
+
+<div class="card">
+<h2>💡 Safety Tips</h2>
+<ul>
+<li>Do not share OTP</li>
+<li>Do not click unknown links</li>
+<li>Always check HTTPS</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>🚨 Emergency Help</h2>
+<button onclick="window.open('https://www.google.com/maps/search/police+near+me')">
+Find Police Station
+</button>
+
+<button onclick="window.open('https://www.google.com/maps/search/hospital+near+me')">
+Find Hospital
+</button>
+</div>
+
+</div>
+
+<script>
+function check() {
+    let text = document.getElementById("input").value;
+    let result = document.getElementById("result");
+
+    if(text === "") {
+        result.innerHTML = "⚠️ Please enter something";
+        return;
+    }
+
+    let score = 0;
+
+    if(text.includes("http")) score++;
+    if(text.includes("login")) score++;
+    if(text.includes("otp")) score++;
+    if(!text.includes("https")) score++;
+
+    if(score >= 3) {
+        result.innerHTML = "🚨 HIGH RISK: Possible phishing attempt";
+    }
+    else if(score == 2) {
+        result.innerHTML = "⚠️ MEDIUM RISK: Be careful";
+    }
+    else {
+        result.innerHTML = "✅ LOW RISK: No obvious threat detected";
+    }
+}
+</script>
+
+</body>
+</html>
